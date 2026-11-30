@@ -1,0 +1,122 @@
+[
+  {
+    "timestamp": 1795710184,
+    "date": "2026-11-27",
+    "time": "00:23",
+    "view": 1388339,
+    "like": 42461,
+    "coin": 2612,
+    "favorite": 6345,
+    "reply": 2088,
+    "danmaku": 909,
+    "share": 1389
+  },
+  {
+    "timestamp": 1795717385,
+    "date": "2026-11-27",
+    "time": "02:23",
+    "view": 1390635,
+    "like": 42540,
+    "coin": 2617,
+    "favorite": 6360,
+    "reply": 2091,
+    "danmaku": 909,
+    "share": 1391
+  },
+  {
+    "timestamp": 1795724586,
+    "date": "2026-11-27",
+    "time": "04:23",
+    "view": 1391162,
+    "like": 42560,
+    "coin": 2617,
+    "favorite": 6364,
+    "reply": 2092,
+    "danmaku": 909,
+    "share": 1393
+  },
+  {
+    "timestamp": 1795731785,
+    "date": "2026-11-27",
+    "time": "06:23",
+    "view": 1391482,
+    "like": 42577,
+    "coin": 2617,
+    "favorite": 6366,
+    "reply": 2093,
+    "danmaku": 909,
+    "share": 1393
+  },
+  {
+    "timestamp": 1795738984,
+    "date": "2026-11-27",
+    "time": "08:23",
+    "view": 1393011,
+    "like": 42605,
+    "coin": 2619,
+    "favorite": 6370,
+    "reply": 2093,
+    "danmaku": 909,
+    "share": 1394
+  },
+  {
+    "timestamp": 1795746185,
+    "date": "2026-11-27",
+    "time": "10:23",
+    "view": 1394390,
+    "like": 42653,
+    "coin": 2627,
+    "favorite": 6382,
+    "reply": 2100,
+    "danmaku": 909,
+    "share": 1397
+  },
+  {
+    "timestamp": 1795751244,
+    "date": "2026-11-27",
+    "time": "11:47",
+    "view": 1395425,
+    "like": 42707,
+    "coin": 2628,
+    "favorite": 6392,
+    "reply": 2104,
+    "danmaku": 910,
+    "share": 1400
+  },
+  {
+    "timestamp": 1795753386,
+    "date": "2026-11-27",
+    "time": "12:23",
+    "view": 1396991,
+    "like": 42739,
+    "coin": 2630,
+    "favorite": 6395,
+    "reply": 2106,
+    "danmaku": 910,
+    "share": 1401
+  },
+  {
+    "timestamp": 1795760587,
+    "date": "2026-11-27",
+    "time": "14:23",
+    "view": 1403239,
+    "like": 42892,
+    "coin": 2644,
+    "favorite": 6429,
+    "reply": 2110,
+    "danmaku": 912,
+    "share": 1402
+  },
+  {
+    "timestamp": 1795767785,
+    "date": "2026-11-27",
+    "time": "16:23",
+    "view": 1406133,
+    "like": 42980,
+    "coin": 2644,
+    "favorite": 6447,
+    "reply": 2118,
+    "danmaku": 916,
+    "share": 1406
+  }
+]
