@@ -24,13 +24,14 @@ if [ -f "$LOCKFILE" ]; then
     if [ "$lock_age" -lt 300 ]; then
         echo "抖音采集锁存在（${lock_age}秒前创建），跳过本次采集" >> "$LOG" 2>&1
         python3 -u scripts/generate_html.py >> "$LOG" 2>&1
-        git add .
-        if git diff --cached --quiet; then
+        # FUSE安全add + 超时保护（2026-12-01与daily口径统一）
+        timeout 120 python3 scripts/git_add_changed.py >> "$LOG" 2>&1
+        if timeout 30 git diff --cached --quiet >> "$LOG" 2>&1; then
             echo "no changes" >> "$LOG" 2>&1
         else
-            git commit -m "hourly: videos only (douyin locked)" >> "$LOG" 2>&1
-            git pull --rebase >> "$LOG" 2>&1
-            git push origin main >> "$LOG" 2>&1
+            timeout 90 git commit -m "hourly: videos only (douyin locked)" >> "$LOG" 2>&1
+            timeout 120 git pull --rebase >> "$LOG" 2>&1
+            timeout 120 git push origin main >> "$LOG" 2>&1
         fi
         exit 0
     else
@@ -45,12 +46,12 @@ timeout 300 python3 -u scripts/fetch_douyin_batch.py --mode hourly >> "$LOG" 2>&
 # 4. 生成HTML
 python3 -u scripts/generate_html.py >> "$LOG" 2>&1
 
-# 5. Git提交推送
-git add .
-if git diff --cached --quiet; then
+# 5. Git提交推送（FUSE安全add + 超时保护 2026-12-01；失败由下次run的pull --rebase自愈，巡检兜底）
+timeout 120 python3 scripts/git_add_changed.py >> "$LOG" 2>&1
+if timeout 30 git diff --cached --quiet >> "$LOG" 2>&1; then
     echo "no changes" >> "$LOG" 2>&1
 else
-    git commit -m "hourly: videos+douyin" >> "$LOG" 2>&1
-    git pull --rebase >> "$LOG" 2>&1
-    git push origin main >> "$LOG" 2>&1
+    timeout 90 git commit -m "hourly: videos+douyin" >> "$LOG" 2>&1
+    timeout 120 git pull --rebase >> "$LOG" 2>&1
+    timeout 120 git push origin main >> "$LOG" 2>&1
 fi

@@ -1,19 +1,19 @@
 [
   {
-    "timestamp": 1796084221,
+    "timestamp": 1796107531,
     "date": "2026-12-01",
-    "time": "08:17",
+    "time": "14:45",
     "accounts": {
       "bidao": {
         "name": "毕导",
-        "fans": 8471433,
-        "likes": 38997674,
+        "fans": 8471568,
+        "likes": 38999075,
         "works": 177
       },
       "erjiedao": {
         "name": "毕的二阶导",
-        "fans": 2671064,
-        "likes": 21707531,
+        "fans": 2671159,
+        "likes": 21708241,
         "works": 173
       }
     }

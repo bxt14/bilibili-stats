@@ -560,7 +560,7 @@ def sync_all_2026_videos():
 def fetch_videos_data(freq_mode='hourly'):
     """
     采集视频详细数据
-    freq_mode: 'hourly' - 采集前14天视频, 'daily' - 采集14-30天视频, 'all' - 采集所有未归档视频
+    freq_mode: 'hourly' - 采集前5天视频(每2小时), 'daily' - 采集5~30天视频(每天)
     """
     print("\n" + "=" * 60)
     print(f"采集视频数据 ({freq_mode}): {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
@@ -569,11 +569,41 @@ def fetch_videos_data(freq_mode='hourly'):
     # 同步视频索引
     sync_all_2026_videos()
     
+    # 本地索引预过滤（2026-12-01优化）：先用本地 created 判定频率，
+    # 跳过归档/非本模式负责的视频，不再为拿 created 白调 API。
+    # watch_config 47个视频中通常仅1~3个需采集，此举消除~90%无效请求，
+    # 显著降低412风控暴露。本地无记录的视频仍走API（安全兜底，新视频入库）。
+    all_file = os.path.join(DATA_DIR, 'all_2026_videos.json')
+    all_videos = load_json_safe(all_file, [])
+    created_map = {
+        v['bvid']: v.get('created', 0)
+        for v in all_videos
+        if isinstance(v, dict) and v.get('bvid')
+    }
+    
+    def _need_collect(bvid):
+        """本地 created 判定本次是否需要采集；本地无记录返回True（走API兜底）"""
+        created = created_map.get(bvid)
+        if not created:
+            return True
+        f = get_video_freq(created)
+        if f == 'archived':
+            return False
+        if freq_mode == 'hourly' and f == 'daily':
+            return False
+        if freq_mode == 'daily' and f == 'hourly':
+            return False
+        return True
+    
     videos_collected = []
     now_timestamp = int(time.time())
     
+    skipped = 0
     for key, bvids in WATCH_VIDEOS.items():
         for bvid in bvids:
+            if not _need_collect(bvid):
+                skipped += 1
+                continue
             print(f"\n正在获取: {bvid}")
             video_info = fetch_video_detail(bvid)
             
@@ -584,7 +614,7 @@ def fetch_videos_data(freq_mode='hourly'):
             freq = get_video_freq(video_info['created'])
             days_since_publish = (now_timestamp - video_info['created']) / 86400
             
-            # 根据freq_mode过滤
+            # 根据freq_mode过滤（本地索引漏判的二次校验，正常不会走到）
             if freq == 'archived':
                 print(f"  视频: {video_info['title']}")
                 print(f"  发布: {days_since_publish:.1f}天前 (已归档，跳过)")
@@ -616,6 +646,8 @@ def fetch_videos_data(freq_mode='hourly'):
     watch_list_file = os.path.join(DATA_DIR, 'watch_videos.json')
     save_json(videos_collected, watch_list_file)
     
+    if skipped:
+        print(f"\n预过滤: 跳过 {skipped} 个无需采集的视频（本地索引判定，零API调用）")
     print(f"\n视频采集完成，共监控 {len(videos_collected)} 个活跃视频")
 
 
@@ -634,6 +666,10 @@ def main(mode='all'):
     
     if mode in ['all', 'fans']:
         fetch_account_fans()
+    
+    # 抖音粉丝独立采集：'douyin'模式由cron_daily显式调用；
+    # 'fans'模式不再附带采集（2026-12-01去重，此前每天重复采集2次）
+    if mode == 'all':
         fetch_douyin_data()
     
     if mode in ['all', 'videos']:
