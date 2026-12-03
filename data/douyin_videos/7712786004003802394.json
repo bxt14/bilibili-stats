@@ -9,7 +9,7 @@
   "plays": 0,
   "publish_time": "2026-11-27 17:49",
   "source_url": "7712786004003802394",
-  "fetch_time": "2026-12-03 17:03:55",
+  "fetch_time": "2026-12-03 17:05:48",
   "history": [
     {
       "fetch_time": "2026-11-27 18:35:38",
@@ -637,6 +637,14 @@
     },
     {
       "fetch_time": "2026-12-03 17:03:55",
+      "likes": 89850,
+      "comments": 1490,
+      "collects": 7583,
+      "shares": 34977,
+      "plays": 0
+    },
+    {
+      "fetch_time": "2026-12-03 17:05:48",
       "likes": 89850,
       "comments": 1490,
       "collects": 7583,
