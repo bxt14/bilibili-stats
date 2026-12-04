@@ -190,5 +190,17 @@
     "reply": 3306,
     "danmaku": 3803,
     "share": 3888
+  },
+  {
+    "timestamp": 1796401382,
+    "date": "2026-12-05",
+    "time": "00:23",
+    "view": 604896,
+    "like": 50658,
+    "coin": 10313,
+    "favorite": 9149,
+    "reply": 3459,
+    "danmaku": 3949,
+    "share": 4047
   }
 ]
