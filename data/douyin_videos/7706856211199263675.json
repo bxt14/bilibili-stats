@@ -2,14 +2,14 @@
   "video_id": "7706856211199263675",
   "title": "我发现人类在花钱的时候，数学水平会自动下降 #灵光 #省钱 #小妙招#人生有底气",
   "author": "毕导",
-  "likes": 67517,
+  "likes": 67638,
   "comments": 366,
-  "collects": 3135,
-  "shares": 3691,
+  "collects": 3155,
+  "shares": 3699,
   "plays": 0,
   "publish_time": "2026-11-12 17:01",
   "source_url": "https://v.douyin.com/ZWxFBAkTyas/",
-  "fetch_time": "2026-12-05 08:17:17",
+  "fetch_time": "2026-12-06 08:17:16",
   "history": [
     {
       "fetch_time": "2026-11-12 20:49:15",
@@ -761,6 +761,14 @@
       "comments": 366,
       "collects": 3135,
       "shares": 3691,
+      "plays": 0
+    },
+    {
+      "fetch_time": "2026-12-06 08:17:16",
+      "likes": 67638,
+      "comments": 366,
+      "collects": 3155,
+      "shares": 3699,
       "plays": 0
     }
   ]
