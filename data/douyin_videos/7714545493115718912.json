@@ -2,14 +2,14 @@
   "video_id": "7714545493115718912",
   "title": "高矮蜡烛谁先灭？你永远无法答对这道题... #科普#欢迎问我任何问题#知识前沿派对",
   "author": "毕导",
-  "likes": 89143,
-  "comments": 886,
-  "collects": 8367,
-  "shares": 11948,
+  "likes": 89241,
+  "comments": 889,
+  "collects": 8383,
+  "shares": 11960,
   "plays": 0,
   "publish_time": "2026-12-10 17:00",
   "source_url": "7714545493115718912",
-  "fetch_time": "2026-12-15 06:23:03",
+  "fetch_time": "2026-12-15 08:17:05",
   "history": [
     {
       "fetch_time": "2026-12-10 19:17:10",
@@ -481,6 +481,14 @@
       "comments": 886,
       "collects": 8367,
       "shares": 11948,
+      "plays": 0
+    },
+    {
+      "fetch_time": "2026-12-15 08:17:05",
+      "likes": 89241,
+      "comments": 889,
+      "collects": 8383,
+      "shares": 11960,
       "plays": 0
     }
   ]
