@@ -9,7 +9,7 @@
   "plays": 0,
   "publish_time": "2026-12-15 18:39",
   "source_url": "https://v.douyin.com/HXovM0o3g_I/",
-  "fetch_time": "2026-12-21 08:17:05",
+  "fetch_time": "2026-12-21 08:23:03",
   "history": [
     {
       "fetch_time": "2026-12-15 21:41:40",
@@ -581,6 +581,14 @@
     },
     {
       "fetch_time": "2026-12-21 08:17:05",
+      "likes": 41548,
+      "comments": 341,
+      "collects": 1831,
+      "shares": 1900,
+      "plays": 0
+    },
+    {
+      "fetch_time": "2026-12-21 08:23:03",
       "likes": 41548,
       "comments": 341,
       "collects": 1831,
