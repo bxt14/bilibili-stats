@@ -2,14 +2,14 @@
   "video_id": "7722022819868970275",
   "title": "这 是 世 界 上 最 美 的 方 程 ！ #欧莱雅中国#欧莱雅美之道#TEDxShanghai美何以动人#科普",
   "author": "毕导",
-  "likes": 23272,
-  "comments": 385,
-  "collects": 1925,
-  "shares": 1325,
+  "likes": 23566,
+  "comments": 388,
+  "collects": 1972,
+  "shares": 1345,
   "plays": 0,
   "publish_time": "2026-12-23 12:00",
   "source_url": "7722022819868970275",
-  "fetch_time": "2026-12-26 20:23:06",
+  "fetch_time": "2026-12-26 22:23:05",
   "history": [
     {
       "fetch_time": "2026-12-23 12:14:53",
@@ -369,6 +369,14 @@
       "comments": 385,
       "collects": 1925,
       "shares": 1325,
+      "plays": 0
+    },
+    {
+      "fetch_time": "2026-12-26 22:23:05",
+      "likes": 23566,
+      "comments": 388,
+      "collects": 1972,
+      "shares": 1345,
       "plays": 0
     }
   ]
