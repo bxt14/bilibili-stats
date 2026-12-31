@@ -1,0 +1,86 @@
+[
+  {
+    "timestamp": 1798706059,
+    "date": "2026-12-31",
+    "time": "16:34",
+    "view": 10927,
+    "like": 1618,
+    "coin": 177,
+    "favorite": 255,
+    "reply": 122,
+    "danmaku": 151,
+    "share": 16
+  },
+  {
+    "timestamp": 1798712581,
+    "date": "2026-12-31",
+    "time": "18:23",
+    "view": 84830,
+    "like": 10634,
+    "coin": 991,
+    "favorite": 1532,
+    "reply": 450,
+    "danmaku": 473,
+    "share": 124
+  },
+  {
+    "timestamp": 1798719781,
+    "date": "2026-12-31",
+    "time": "20:23",
+    "view": 136454,
+    "like": 16435,
+    "coin": 1441,
+    "favorite": 2220,
+    "reply": 642,
+    "danmaku": 646,
+    "share": 197
+  },
+  {
+    "timestamp": 1798726982,
+    "date": "2026-12-31",
+    "time": "22:23",
+    "view": 209395,
+    "like": 22194,
+    "coin": 1901,
+    "favorite": 3000,
+    "reply": 788,
+    "danmaku": 823,
+    "share": 298
+  },
+  {
+    "timestamp": 1798734182,
+    "date": "2027-01-01",
+    "time": "00:23",
+    "view": 304574,
+    "like": 29400,
+    "coin": 2346,
+    "favorite": 3731,
+    "reply": 889,
+    "danmaku": 969,
+    "share": 386
+  },
+  {
+    "timestamp": 1798741382,
+    "date": "2027-01-01",
+    "time": "02:23",
+    "view": 392813,
+    "like": 34688,
+    "coin": 2653,
+    "favorite": 4273,
+    "reply": 960,
+    "danmaku": 1117,
+    "share": 445
+  },
+  {
+    "timestamp": 1798748582,
+    "date": "2027-01-01",
+    "time": "04:23",
+    "view": 456131,
+    "like": 36884,
+    "coin": 2833,
+    "favorite": 4495,
+    "reply": 989,
+    "danmaku": 1140,
+    "share": 501
+  }
+]

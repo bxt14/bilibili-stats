@@ -1,0 +1,110 @@
+[
+  {
+    "timestamp": 1796660581,
+    "date": "2026-12-08",
+    "time": "00:23",
+    "view": 1016633,
+    "like": 72851,
+    "coin": 14826,
+    "favorite": 12975,
+    "reply": 4786,
+    "danmaku": 5379,
+    "share": 5904
+  },
+  {
+    "timestamp": 1796667781,
+    "date": "2026-12-08",
+    "time": "02:23",
+    "view": 1018740,
+    "like": 72973,
+    "coin": 14852,
+    "favorite": 13007,
+    "reply": 4805,
+    "danmaku": 5387,
+    "share": 5916
+  },
+  {
+    "timestamp": 1796674981,
+    "date": "2026-12-08",
+    "time": "04:23",
+    "view": 1019830,
+    "like": 73032,
+    "coin": 14856,
+    "favorite": 13032,
+    "reply": 4812,
+    "danmaku": 5390,
+    "share": 5917
+  },
+  {
+    "timestamp": 1796682182,
+    "date": "2026-12-08",
+    "time": "06:23",
+    "view": 1020521,
+    "like": 73066,
+    "coin": 14864,
+    "favorite": 13042,
+    "reply": 4817,
+    "danmaku": 5390,
+    "share": 5919
+  },
+  {
+    "timestamp": 1796689381,
+    "date": "2026-12-08",
+    "time": "08:23",
+    "view": 1022035,
+    "like": 73134,
+    "coin": 14880,
+    "favorite": 13065,
+    "reply": 4823,
+    "danmaku": 5391,
+    "share": 5923
+  },
+  {
+    "timestamp": 1796696581,
+    "date": "2026-12-08",
+    "time": "10:23",
+    "view": 1024070,
+    "like": 73242,
+    "coin": 14910,
+    "favorite": 13090,
+    "reply": 4831,
+    "danmaku": 5393,
+    "share": 5945
+  },
+  {
+    "timestamp": 1796703781,
+    "date": "2026-12-08",
+    "time": "12:23",
+    "view": 1027167,
+    "like": 73373,
+    "coin": 14938,
+    "favorite": 13120,
+    "reply": 4842,
+    "danmaku": 5403,
+    "share": 5967
+  },
+  {
+    "timestamp": 1796710981,
+    "date": "2026-12-08",
+    "time": "14:23",
+    "view": 1030740,
+    "like": 73566,
+    "coin": 14983,
+    "favorite": 13149,
+    "reply": 4861,
+    "danmaku": 5419,
+    "share": 6002
+  },
+  {
+    "timestamp": 1796718182,
+    "date": "2026-12-08",
+    "time": "16:23",
+    "view": 1033249,
+    "like": 73702,
+    "coin": 15025,
+    "favorite": 13184,
+    "reply": 4871,
+    "danmaku": 5429,
+    "share": 6019
+  }
+]

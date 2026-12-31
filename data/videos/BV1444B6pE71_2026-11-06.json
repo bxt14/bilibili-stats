@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": 1793957078,
+    "date": "2026-11-06",
+    "time": "17:24",
+    "view": 23294,
+    "like": 3282,
+    "coin": 322,
+    "favorite": 542,
+    "reply": 143,
+    "danmaku": 266,
+    "share": 46
+  },
+  {
+    "timestamp": 1793960584,
+    "date": "2026-11-06",
+    "time": "18:23",
+    "view": 54158,
+    "like": 7358,
+    "coin": 717,
+    "favorite": 1201,
+    "reply": 320,
+    "danmaku": 416,
+    "share": 114
+  },
+  {
+    "timestamp": 1793967786,
+    "date": "2026-11-06",
+    "time": "20:23",
+    "view": 101280,
+    "like": 12878,
+    "coin": 1296,
+    "favorite": 1893,
+    "reply": 470,
+    "danmaku": 587,
+    "share": 214
+  },
+  {
+    "timestamp": 1793974985,
+    "date": "2026-11-06",
+    "time": "22:23",
+    "view": 152277,
+    "like": 18470,
+    "coin": 1813,
+    "favorite": 2654,
+    "reply": 635,
+    "danmaku": 729,
+    "share": 337
+  }
+]
