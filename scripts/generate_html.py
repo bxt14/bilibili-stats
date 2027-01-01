@@ -47,23 +47,23 @@ def generate_html():
     bidao_info = load_json('bidao_info.json') or {}
     erjiedao_info = load_json('erjiedao_info.json') or {}
     douyin_info = load_json('douyin_info.json') or {}
-    
+
     # 加载所有2026年视频
     all_videos = load_json('all_2026_videos.json') or []
-    
+
     # 加载所有有历史数据的视频（包括已归档）
     video_datasets = {}
     for video in all_videos:
         bvid = video['bvid']
         data_file = os.path.join(VIDEO_DATA_DIR, f'{bvid}_all.json')
         meta_file = os.path.join(VIDEO_DATA_DIR, f'{bvid}_meta.json')
-        
+
         if os.path.exists(data_file) and os.path.exists(meta_file):
             with open(data_file, 'r', encoding='utf-8') as f:
                 video_datasets[bvid] = {'data': json.load(f)}
             with open(meta_file, 'r', encoding='utf-8') as f:
                 video_datasets[bvid]['meta'] = json.load(f)
-    
+
     # 加载抖音视频数据
     DOUYIN_VIDEO_DIR = os.path.join(DATA_DIR, 'douyin_videos')
     douyin_datasets = {}
@@ -116,20 +116,20 @@ def generate_html():
                 continue
 
     update_time = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    
+
     # 按发布时间倒序排列
     all_videos.sort(key=lambda v: v.get('created', 0), reverse=True)
 
     # 生成视频卡片 - 按月份分组
     month_groups = {}
-    
+
     for video in all_videos:
         bvid = video['bvid']
         # douyin_only 视频（bvid 为空）走独立抖音卡片渲染，不在此处理
         if video.get('douyin_only') or not bvid:
             continue
         is_monitoring = video.get('is_monitoring', False)
-        
+
         # 获取最新数据（监控中的从详细数据取，已归档的从基础数据取）
         if bvid in video_datasets and video_datasets[bvid]['data']:
             latest = video_datasets[bvid]['data'][-1]
@@ -139,14 +139,14 @@ def generate_html():
             latest = video
             cover = video['cover']
             title = escape_html(video['title'])
-        
+
         # 有历史数据的视频显示增长
         growth = ''
         if bvid in video_datasets and len(video_datasets[bvid]['data']) > 1:
             first = video_datasets[bvid]['data'][0]
             total_growth = latest['view'] - first['view']
             growth = f'<div class="growth-badge">+{format_number(total_growth)}</div>'
-        
+
         # 平台跳转链接
         platform_links = []
         if bvid:
@@ -167,17 +167,17 @@ def generate_html():
             <div class="stat-pill">⭐ {format_number(dy['collects'])}</div>
             <div class="stat-pill">🔄 {format_number(dy['shares'])}</div>
           </div>"""
-        
+
         status_class = "monitoring" if is_monitoring else "archived"
         status_text = "LIVE" if is_monitoring else "ARCHIVED"
-        
+
         # 荣誉标签
         honor_tags_html = ''
         honor_info = video_datasets.get(bvid, {}).get('meta', {}).get('honor') if bvid in video_datasets else None
         if not honor_info:
             # 已归档视频从published_videos.json的honor字段取
             honor_info = video.get('honor', {})
-        
+
         honor_tags = []
         if honor_info:
             if honor_info.get('best_rank', 0) > 0:
@@ -193,11 +193,11 @@ def generate_html():
                 honor_tags.append(f'<span class="honor-tag honor-weekly">📺 每周必看第{week_num}期</span>')
         if honor_tags:
             honor_tags_html = f'<div class="honor-tags">{"".join(honor_tags)}</div>'
-        
+
         has_chart_data = bvid in video_datasets
         onclick = f'onclick="showVideoChart(\'{bvid}\')"' if has_chart_data else ''
         cursor_class = 'clickable' if has_chart_data else ''
-        
+
         card_html = f"""
     <div class="video-card {status_class} {cursor_class}" {onclick}>
       <div class="video-status">{status_text}</div>
@@ -225,7 +225,7 @@ def generate_html():
         </div>
       </div>
     </div>"""
-        
+
         # 按月份分组
         month_key = video['created_str'][:7]  # YYYY-MM
         if month_key not in month_groups:
@@ -307,18 +307,18 @@ def generate_html():
         video_cards.append(f'<div class="month-header">{month_key} <span class="month-count">{len(month_groups[month_key])} VIDEOS</span></div>')
         video_cards.extend(month_groups[month_key])
         video_cards.append(f'</div>')
-    
+
     # 准备视频数据JSON给前端
     video_data_json = json.dumps(video_datasets, ensure_ascii=False)
-    
+
     # 粉丝增长数据
     growth_data = load_json('growth_all.json') or {}
     growth_json = json.dumps(growth_data, ensure_ascii=False)
-    
+
     # 抖音粉丝增长数据
     douyin_growth_data = load_json('douyin_growth.json') or []
     douyin_growth_json = json.dumps(douyin_growth_data, ensure_ascii=False)
-    
+
     # 准备抖音视频详细数据JSON（按bvid索引）
     douyin_video_data = {}
     for video in all_videos:
@@ -333,24 +333,24 @@ def generate_html():
         if dy_key in douyin_datasets:
             douyin_video_data[dy_key] = douyin_datasets[dy_key]
     douyin_video_data_json = json.dumps(douyin_video_data, ensure_ascii=False)
-    
+
     # 计算本月涨粉量
     current_month = datetime.now().strftime('%Y-%m')
     month_start_fans_bidao = None
     month_start_fans_erjie = None
     latest_fans_bidao = None
     latest_fans_erjie = None
-    
+
     for item in growth_data:
         if item['date'].startswith(current_month) and month_start_fans_bidao is None:
             month_start_fans_bidao = item['accounts']['bidao']['fans']
             month_start_fans_erjie = item['accounts']['erjiedao']['fans']
         latest_fans_bidao = item['accounts']['bidao']['fans']
         latest_fans_erjie = item['accounts']['erjiedao']['fans']
-    
+
     month_growth_bidao = latest_fans_bidao - month_start_fans_bidao if (latest_fans_bidao and month_start_fans_bidao) else 0
     month_growth_erjie = latest_fans_erjie - month_start_fans_erjie if (latest_fans_erjie and month_start_fans_erjie) else 0
-    
+
     # 抖音本月涨粉
     month_start_fans_douyin = None
     latest_fans_douyin = None
@@ -380,13 +380,13 @@ def generate_html():
       --dark-3: #1a1a1a;
       --grid: rgba(0, 255, 136, 0.05);
     }
-    
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
-    
+
     body {
       font-family: 'Noto Sans SC', 'Space Mono', monospace;
       background: var(--dark-1);
@@ -395,7 +395,7 @@ def generate_html():
       overflow-x: hidden;
       position: relative;
     }
-    
+
     /* 噪点纹理背景 */
     body::before {
       content: '';
@@ -408,7 +408,7 @@ def generate_html():
       pointer-events: none;
       z-index: 1;
     }
-    
+
     /* 网格背景 */
     body::after {
       content: '';
@@ -417,14 +417,14 @@ def generate_html():
       left: 0;
       width: 100%;
       height: 100%;
-      background-image: 
+      background-image:
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
       background-size: 50px 50px;
       pointer-events: none;
       z-index: 1;
     }
-    
+
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -432,7 +432,7 @@ def generate_html():
       position: relative;
       z-index: 2;
     }
-    
+
     /* 大标题 - 粗野主义风格 */
     .hero-header {
       position: relative;
@@ -440,7 +440,7 @@ def generate_html():
       padding: 40px 0;
       border-bottom: 3px solid var(--accent-1);
     }
-    
+
     .hero-header h1 {
       font-family: 'Bebas Neue', sans-serif;
       font-size: clamp(4rem, 12vw, 8rem);
@@ -454,7 +454,7 @@ def generate_html():
       position: relative;
       display: inline-block;
     }
-    
+
     .hero-header h1::before {
       content: 'DATA // DASHBOARD';
       position: absolute;
@@ -466,7 +466,7 @@ def generate_html():
       opacity: 0.5;
       z-index: -1;
     }
-    
+
     .subtitle {
       font-family: 'Space Mono', monospace;
       font-size: 0.9rem;
@@ -475,7 +475,7 @@ def generate_html():
       text-transform: uppercase;
       letter-spacing: 0.2em;
     }
-    
+
     .update-time {
       position: absolute;
       top: 40px;
@@ -484,7 +484,7 @@ def generate_html():
       font-size: 0.75rem;
       color: #666;
     }
-    
+
     /* 数据卡片网格 - 均匀三列 */
     .accounts-grid {
       display: grid;
@@ -492,7 +492,7 @@ def generate_html():
       gap: 30px;
       margin-bottom: 60px;
     }
-    
+
     .account-card {
       background: var(--dark-2);
       border: 2px solid #222;
@@ -501,7 +501,7 @@ def generate_html():
       overflow: hidden;
       transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
-    
+
     .account-card::before {
       content: '';
       position: absolute;
@@ -511,35 +511,35 @@ def generate_html():
       height: 4px;
       background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
     }
-    
+
     .account-card:hover {
       border-color: var(--accent-1);
       transform: translateY(-5px);
       box-shadow: 0 20px 60px rgba(0, 255, 136, 0.1);
     }
-    
+
     .account-card.secondary::before {
       background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
     }
-    
+
     .account-card.secondary:hover {
       border-color: var(--accent-2);
       box-shadow: 0 20px 60px rgba(255, 0, 102, 0.1);
     }
-    
+
     .account-card.douyin::before {
       background: linear-gradient(90deg, #fe2c55, #25f4ee);
     }
-    
+
     .account-card.douyin:hover {
       border-color: #fe2c55;
       box-shadow: 0 20px 60px rgba(254, 44, 85, 0.1);
     }
-    
+
     .account-card.douyin .main-stat-value {
       color: #fe2c55;
     }
-    
+
     .account-card.douyin .platform-badge {
       display: inline-block;
       background: linear-gradient(90deg, #fe2c55, #25f4ee);
@@ -551,7 +551,7 @@ def generate_html():
       text-transform: uppercase;
       margin-left: 10px;
     }
-    
+
     .account-card .platform-badge {
       display: inline-block;
       font-family: 'Space Mono', monospace;
@@ -561,11 +561,11 @@ def generate_html():
       margin-left: 10px;
       opacity: 0.4;
     }
-    
+
     .account-card.secondary .platform-badge {
       opacity: 0.4;
     }
-    
+
     .account-title {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 2.5rem;
@@ -573,13 +573,13 @@ def generate_html():
       margin-bottom: 30px;
       color: #fff;
     }
-    
+
     /* 主数据展示 - 大数字 */
     .main-stat {
       margin-bottom: 40px;
       position: relative;
     }
-    
+
     .main-stat-value {
       font-family: 'Space Mono', monospace;
       font-size: clamp(3rem, 8vw, 5rem);
@@ -588,11 +588,11 @@ def generate_html():
       line-height: 1;
       letter-spacing: -0.02em;
     }
-    
+
     .account-card.secondary .main-stat-value {
       color: var(--accent-2);
     }
-    
+
     .main-stat-label {
       font-family: 'Space Mono', monospace;
       font-size: 0.85rem;
@@ -601,14 +601,14 @@ def generate_html():
       letter-spacing: 0.1em;
       margin-top: 8px;
     }
-    
+
     /* 数据指标网格 */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 15px;
     }
-    
+
     .stat-item {
       background: var(--dark-3);
       padding: 20px 15px;
@@ -618,7 +618,7 @@ def generate_html():
       position: relative;
       overflow: hidden;
     }
-    
+
     .stat-item::after {
       content: '';
       position: absolute;
@@ -631,16 +631,16 @@ def generate_html():
       transform-origin: left;
       transition: transform 0.3s ease;
     }
-    
+
     .stat-item:hover {
       border-color: var(--accent-1);
       background: rgba(0, 255, 136, 0.05);
     }
-    
+
     .stat-item:hover::after {
       transform: scaleX(1);
     }
-    
+
     .stat-value {
       font-family: 'Space Mono', monospace;
       font-size: 1.8rem;
@@ -648,11 +648,11 @@ def generate_html():
       color: #fff;
       line-height: 1.2;
     }
-    
+
     .stat-value.positive {
       color: var(--accent-1);
     }
-    
+
     .stat-label {
       font-size: 0.75rem;
       color: #888;
@@ -660,28 +660,28 @@ def generate_html():
       letter-spacing: 0.05em;
       margin-top: 5px;
     }
-    
+
     /* 本月涨粉 - 横跨项 */
     .stat-item.full-width {
       grid-column: span 3;
       background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.1));
       border-color: rgba(0, 255, 136, 0.3);
     }
-    
+
     .account-card.secondary .stat-item.full-width {
       background: linear-gradient(135deg, rgba(255, 0, 102, 0.1), rgba(0, 212, 255, 0.1));
       border-color: rgba(255, 0, 102, 0.3);
     }
-    
+
     .stat-item.full-width .stat-value {
       font-size: 2.2rem;
     }
-    
+
     /* 图表区域 */
     .chart-section {
       margin-bottom: 60px;
     }
-    
+
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -690,14 +690,14 @@ def generate_html():
       padding-bottom: 15px;
       border-bottom: 1px solid #333;
     }
-    
+
     .section-title {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 2.5rem;
       letter-spacing: 0.05em;
       color: #fff;
     }
-    
+
     .section-tag {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
@@ -707,20 +707,20 @@ def generate_html():
       text-transform: uppercase;
       letter-spacing: 0.1em;
     }
-    
+
     .charts-container {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 30px;
     }
-    
+
     .chart-wrapper {
       background: var(--dark-2);
       border: 2px solid #222;
       padding: 30px;
       position: relative;
     }
-    
+
     .chart-wrapper::before {
       content: 'GROWTH';
       position: absolute;
@@ -731,7 +731,7 @@ def generate_html():
       color: #444;
       letter-spacing: 0.2em;
     }
-    
+
     .chart-title {
       font-size: 1rem;
       color: var(--accent-1);
@@ -739,34 +739,34 @@ def generate_html():
       font-weight: 700;
       letter-spacing: 0.05em;
     }
-    
+
     .chart-wrapper.secondary .chart-title {
       color: var(--accent-2);
     }
-    
+
     .chart-wrapper.douyin .chart-title {
       color: #fe2c55;
     }
-    
+
     .chart-wrapper.douyin::before {
       color: #fe2c55;
       opacity: 0.3;
     }
-    
+
     .chart-container {
       width: 100%;
       height: 350px;
     }
-    
+
     /* 视频列表区域 */
     .videos-section {
       margin-top: 40px;
     }
-    
+
     .month-group {
       margin-bottom: 30px;
     }
-    
+
     .month-header {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.8rem;
@@ -779,7 +779,7 @@ def generate_html():
       align-items: center;
       gap: 12px;
     }
-    
+
     .month-header .month-count {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
@@ -789,22 +789,22 @@ def generate_html():
       border: 1px solid rgba(0, 212, 255, 0.3);
       letter-spacing: 0.1em;
     }
-    
+
     .douyin-stats {
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid rgba(254, 44, 85, 0.15);
     }
-    
+
     .douyin-stats .stat-pill {
       border-color: rgba(254, 44, 85, 0.2);
     }
-    
+
     .douyin-stats .stat-pill:hover {
       border-color: #fe2c55;
       color: #fe2c55;
     }
-    
+
     .platform-tag-douyin {
       display: inline-block;
       font-family: 'Space Mono', monospace;
@@ -818,14 +818,14 @@ def generate_html():
       text-transform: uppercase;
       margin-right: 6px;
     }
-    
+
     .honor-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
       margin: 4px 0 2px 0;
     }
-    
+
     .honor-tag {
       display: inline-block;
       font-size: 0.65rem;
@@ -835,30 +835,30 @@ def generate_html():
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
-    
+
     .honor-rank-1 {
       background: linear-gradient(90deg, #ffd700, #ffaa00);
       color: #1a1a2e;
     }
-    
+
     .honor-top-10 {
       background: rgba(255, 215, 0, 0.15);
       color: #ffd700;
       border: 1px solid rgba(255, 215, 0, 0.3);
     }
-    
+
     .honor-top-100 {
       background: rgba(0, 212, 255, 0.1);
       color: #00d4ff;
       border: 1px solid rgba(0, 212, 255, 0.2);
     }
-    
+
     .honor-weekly {
       background: rgba(254, 44, 85, 0.12);
       color: #fe2c55;
       border: 1px solid rgba(254, 44, 85, 0.25);
     }
-    
+
     .chart-controls .chart-divider {
       display: inline-block;
       width: 1px;
@@ -867,27 +867,27 @@ def generate_html():
       margin: 0 8px;
       vertical-align: middle;
     }
-    
+
     .chart-btn.platform-btn {
       font-weight: 700;
       letter-spacing: 0.05em;
     }
-    
+
     .chart-btn.platform-btn.active {
       background: rgba(0, 212, 255, 0.15);
     }
-    
+
     #platformDouyin.active {
       border-color: #fe2c55 !important;
       color: #fe2c55 !important;
       background: rgba(254, 44, 85, 0.1) !important;
     }
-    
+
     .videos-grid {
       display: grid;
       gap: 20px;
     }
-    
+
     .video-card {
       background: var(--dark-2);
       border: 2px solid #222;
@@ -895,20 +895,20 @@ def generate_html():
       position: relative;
       transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
-    
+
     .video-card:hover {
       border-color: var(--accent-3);
       transform: translateX(10px);
     }
-    
+
     .video-card.clickable:hover {
       cursor: pointer;
     }
-    
+
     .video-card.monitoring {
       border-left: 4px solid var(--accent-2);
     }
-    
+
     .video-card.archived {
       opacity: 0.8;
     }
@@ -957,7 +957,7 @@ def generate_html():
     .dy-author {
       color: #fe2c55 !important;
     }
-    
+
     .video-status {
       position: absolute;
       top: 15px;
@@ -970,44 +970,44 @@ def generate_html():
       letter-spacing: 0.15em;
       animation: pulse 2s infinite;
     }
-    
+
     .video-card.archived .video-status {
       background: #444;
       animation: none;
     }
-    
+
     @keyframes pulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.5; }
     }
-    
+
     .video-content {
       display: flex;
       gap: 20px;
       align-items: flex-start;
     }
-    
+
     .video-thumb-wrapper {
       flex-shrink: 0;
       position: relative;
       overflow: hidden;
     }
-    
+
     .video-thumb {
       width: 160px;
       display: block;
       border: 2px solid #333;
       transition: transform 0.3s ease;
     }
-    
+
     .video-card:hover .video-thumb {
       transform: scale(1.05);
     }
-    
+
     .video-info {
       flex: 1;
     }
-    
+
     .video-title {
       font-size: 1.1rem;
       font-weight: 700;
@@ -1016,19 +1016,19 @@ def generate_html():
       line-height: 1.4;
       padding-right: 80px;
     }
-    
+
     .video-meta {
       display: flex;
       gap: 20px;
       margin-bottom: 15px;
     }
-    
+
     .meta-item {
       font-family: 'Space Mono', monospace;
       font-size: 0.75rem;
       color: #666;
     }
-    
+
     .video-stats {
       display: flex;
       gap: 10px;
@@ -1087,7 +1087,7 @@ def generate_html():
       background: #fe2c55;
       color: #fff;
     }
-    
+
     .stat-pill {
       background: var(--dark-3);
       padding: 6px 12px;
@@ -1097,12 +1097,12 @@ def generate_html():
       border: 1px solid #333;
       transition: all 0.3s ease;
     }
-    
+
     .stat-pill:hover {
       border-color: var(--accent-1);
       color: var(--accent-1);
     }
-    
+
     .growth-badge {
       display: inline-block;
       margin-top: 12px;
@@ -1114,7 +1114,7 @@ def generate_html():
       background: rgba(0, 255, 136, 0.1);
       border: 1px solid rgba(0, 255, 136, 0.3);
     }
-    
+
     /* 模态框 */
     .modal {
       display: none;
@@ -1129,11 +1129,11 @@ def generate_html():
       justify-content: center;
       backdrop-filter: blur(10px);
     }
-    
+
     .modal.show {
       display: flex;
     }
-    
+
     .modal-content {
       background: var(--dark-2);
       border: 2px solid #333;
@@ -1144,7 +1144,7 @@ def generate_html():
       overflow-y: auto;
       position: relative;
     }
-    
+
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -1153,14 +1153,14 @@ def generate_html():
       padding-bottom: 20px;
       border-bottom: 1px solid #333;
     }
-    
+
     .modal-title {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 2rem;
       letter-spacing: 0.05em;
       color: #fff;
     }
-    
+
     .close-btn {
       background: none;
       border: 2px solid #444;
@@ -1172,19 +1172,19 @@ def generate_html():
       transition: all 0.3s ease;
       font-family: 'Space Mono', monospace;
     }
-    
+
     .close-btn:hover {
       border-color: var(--accent-2);
       color: var(--accent-2);
     }
-    
+
     .chart-controls {
       display: flex;
       gap: 10px;
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
-    
+
     .chart-btn {
       padding: 10px 20px;
       border: 2px solid #333;
@@ -1197,14 +1197,14 @@ def generate_html():
       letter-spacing: 0.1em;
       transition: all 0.3s ease;
     }
-    
+
     .chart-btn:hover,
     .chart-btn.active {
       border-color: var(--accent-1);
       color: var(--accent-1);
       background: rgba(0, 255, 136, 0.1);
     }
-    
+
     /* 页脚 */
     .footer {
       margin-top: 80px;
@@ -1212,7 +1212,7 @@ def generate_html():
       border-top: 1px solid #222;
       text-align: center;
     }
-    
+
     .footer p {
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
@@ -1220,39 +1220,39 @@ def generate_html():
       letter-spacing: 0.2em;
       text-transform: uppercase;
     }
-    
+
     /* 响应式 */
     @media (max-width: 1024px) {
       .accounts-grid {
         grid-template-columns: 1fr;
       }
-      
+
       .charts-container {
         grid-template-columns: 1fr;
       }
     }
-    
+
     @media (max-width: 768px) {
       .stats-grid {
         grid-template-columns: 1fr;
       }
-      
+
       .stat-item.full-width {
         grid-column: span 1;
       }
-      
+
       .video-content {
         flex-direction: column;
       }
-      
+
       .video-thumb {
         width: 100%;
       }
-      
+
       .video-title {
         padding-right: 0;
       }
-      
+
       .update-time {
         position: relative;
         top: 0;
@@ -1363,7 +1363,7 @@ def generate_html():
           <div class="chart-title">二阶导 // FANS GROWTH</div>
           <div id="erjieChart" class="chart-container"></div>
         </div>
-        
+
         <div class="chart-wrapper douyin">
           <div class="chart-title">毕导抖音 // FANS GROWTH</div>
           <div id="douyinChart" class="chart-container"></div>
@@ -1430,15 +1430,15 @@ def generate_html():
       const bidaoChart = echarts.init(document.getElementById('bidaoChart'));
       const erjieChart = echarts.init(document.getElementById('erjieChart'));
       const douyinChart = echarts.init(document.getElementById('douyinChart'));
-      
+
       const dates = growthData.map(item => item.date);
       const bidaoFans = growthData.map(item => item.accounts.bidao.fans);
       const erjieFans = growthData.map(item => item.accounts.erjiedao.fans || null);
-      
+
       // 抖音数据
       const douyinDates = douyinGrowthData.map(item => item.date);
       const douyinFans = douyinGrowthData.map(item => item.fans);
-      
+
       const commonOption = {
         backgroundColor: 'transparent',
         textStyle: {
@@ -1493,7 +1493,7 @@ def generate_html():
           areaStyle: { opacity: 0.1 }
         }]
       };
-      
+
       bidaoChart.setOption({
         ...commonOption,
         series: [{
@@ -1504,7 +1504,7 @@ def generate_html():
           areaStyle: { color: '#00ff88', opacity: 0.1 }
         }]
       });
-      
+
       erjieChart.setOption({
         ...commonOption,
         series: [{
@@ -1515,7 +1515,7 @@ def generate_html():
           areaStyle: { color: '#ff0066', opacity: 0.1 }
         }]
       });
-      
+
       douyinChart.setOption({
         ...commonOption,
         tooltip: {
@@ -1537,7 +1537,7 @@ def generate_html():
           ]) }
         }]
       });
-      
+
       // 响应式
       window.addEventListener('resize', () => {
         bidaoChart.resize();
@@ -1609,7 +1609,7 @@ def generate_html():
 
         const video = videoData[bvid];
         if (video && video.meta) {
-          document.getElementById('modalVideoTitle').textContent = decodeURIComponent('" + encodeURIComponent(video.meta.title) + "').toUpperCase();
+          document.getElementById('modalVideoTitle').textContent = (video.meta.title || '').toUpperCase();
         }
       }
 
@@ -1645,7 +1645,7 @@ def generate_html():
       currentPlatform = platform;
       document.querySelectorAll('.platform-btn').forEach(btn => btn.classList.remove('active'));
       event.target.classList.add('active');
-      
+
       // 更新指标按钮：B站和抖音使用各自独立的按钮组
       if (platform === 'douyin') {
         currentMetric = 'likes';
@@ -1660,20 +1660,20 @@ def generate_html():
         document.querySelectorAll('.metric-btn').forEach(btn => btn.classList.remove('active'));
         document.querySelector('.metric-bilibili').classList.add('active');
       }
-      
+
       renderVideoChart();
     }
 
     // 渲染视频图表
     function renderVideoChart() {
       if (!currentBvid) return;
-      
+
       if (currentVideoChart) {
         currentVideoChart.dispose();
       }
-      
+
       currentVideoChart = echarts.init(document.getElementById('videoChart'));
-      
+
       let points, metricLabel, chartColor, borderColor;
 
       if (currentPlatform === 'douyin') {
@@ -1706,7 +1706,7 @@ def generate_html():
         chartColor = '#00d4ff';
         borderColor = '#00d4ff';
       }
-      
+
       currentVideoChart.setOption({
         backgroundColor: 'transparent',
         textStyle: {
@@ -1804,7 +1804,7 @@ def generate_html():
     output_path = os.path.join(DOCS_DIR, 'index.html')
     with open(output_path, 'w', encoding='utf-8') as f:
         f.write(html)
-    
+
     print(f"HTML已生成: {output_path}")
 
 
